@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" fill="none">
+  <defs>
+    <radialGradient id="bgHeels" cx="50%" cy="42%" r="70%">
+      <stop offset="0%" stop-color="#FAFAFA"/>
+      <stop offset="68%" stop-color="#ECECEF"/>
+      <stop offset="100%" stop-color="#DFDFE4"/>
+    </radialGradient>
+    <linearGradient id="patentDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3F3F46"/>
+      <stop offset="35%" stop-color="#09090B"/>
+      <stop offset="100%" stop-color="#18181B"/>
+    </linearGradient>
+    <filter id="shadowHeels" x="-15%" y="-10%" width="130%" height="125%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#09090B" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="600" height="800" fill="url(#bgHeels)"/>
+  <!-- Stone plinth -->
+  <rect x="110" y="546" width="380" height="58" fill="#E4E4E7"/>
+  <rect x="110" y="604" width="380" height="10" fill="#D4D4D8"/>
+  <g filter="url(#shadowHeels)">
+    <!-- Heel -->
+    <path d="M174 410L196 410L188 546H172L174 410Z" fill="#6D28D9"/>
+    <!-- Architectural Shoe Body -->
+    <path d="M168 378C178 364 198 370 218 408C246 462 292 496 364 510C412 518 460 526 472 542C474 545 468 548 456 548H326C282 548 250 478 214 438C194 416 176 410 168 378Z" fill="url(#patentDark)"/>
+    <!-- Slingback Strap -->
+    <path d="M168 378C164 360 186 332 224 342C240 346 254 374 260 404" stroke="#09090B" stroke-width="11" stroke-linecap="round"/>
+    <!-- Brushed Violet Buckle -->
+    <rect x="206" y="336" width="14" height="16" rx="2" fill="#8B5CF6"/>
+    <!-- Highlight sheen -->
+    <path d="M310 512C368 522 422 528 454 538" stroke="#A1A1AA" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</svg>

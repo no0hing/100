@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catalog — NOIR ATELIER</title>
+  <meta name="description" content="Browse all NOIR ATELIER outerwear, tailoring, silk dresses, knitwear, footwear, and leather accessories.">
+  <meta property="og:title" content="Catalog — NOIR ATELIER">
+  <meta property="og:description" content="Filter and explore the complete NOIR ATELIER collection.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/products.js"></script>
+  <script defer src="js/cart.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body data-page="products">
+  <div id="top-promo-bar" class="promo-strip" role="region" aria-label="Store announcement">
+    <div class="container promo-strip-inner">
+      <p id="top-promo-text" class="promo-strip-text">Complimentary express shipping on orders over $500 · Use code ATELIER15 for 15% off</p>
+      <button id="dismiss-promo-btn" class="promo-strip-close" type="button" aria-label="Dismiss announcement">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-wordmark">NOIR ATELIER</a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="products.html" class="nav-link is-active">Shop</a>
+        <a href="products.html?collection=new" class="nav-link">New Arrivals</a>
+        <a href="products.html?filter=wishlist" class="nav-link">Wishlist</a>
+        <a href="admin.html" class="nav-link">Admin</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="open-search-btn" class="icon-action-btn" type="button" aria-label="Search catalog">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        </button>
+        <button id="open-bag-btn" class="bag-trigger-btn" type="button" aria-label="Open shopping bag">
+          <span>Bag</span>
+          <span class="bag-count tabular-nums" data-cart-count>0</span>
+        </button>
+        <button id="mobile-menu-toggle" class="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header-band">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span id="catalog-breadcrumb">All Pieces</span>
+        </nav>
+        <div class="page-header-row">
+          <div>
+            <h1 id="catalog-heading" class="page-title">Ready-to-Wear &amp; Objects</h1>
+            <p class="page-lead">Architectural silhouettes crafted in wool, silk, merino, and full-grain calfskin.</p>
+          </div>
+          <p id="catalog-count" class="catalog-count tabular-nums">0 pieces</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section catalog-section">
+      <div class="container">
+        <!-- Toolbar: Search, Category Filters, Sort -->
+        <div class="catalog-toolbar">
+          <div class="catalog-search-wrap">
+            <label for="catalog-search" class="sr-only">Search products</label>
+            <svg class="search-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input id="catalog-search" type="search" class="input-field input-with-icon" placeholder="Search coats, silk, knitwear, leather...">
+          </div>
+
+          <div class="catalog-sort-wrap">
+            <label for="catalog-sort" class="sort-label">Sort by</label>
+            <select id="catalog-sort" class="select-field">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="discount">Biggest Savings</option>
+              <option value="name-asc">Name: A to Z</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Category Segmented Filter Tabs -->
+        <div id="category-filters" class="filter-bar" role="tablist" aria-label="Filter by category"></div>
+
+        <!-- Product Grid -->
+        <div id="catalog-grid" class="product-grid" aria-live="polite"></div>
+
+        <!-- Empty State -->
+        <div id="catalog-empty" class="empty-state" hidden>
+          <h2>No matching pieces found</h2>
+          <p>Adjust your search query or clear active filters to view the full seasonal collection.</p>
+          <button id="reset-catalog-btn" type="button" class="btn btn-primary">Reset All Filters</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand-col">
+        <a href="index.html" class="brand-wordmark brand-wordmark-light">NOIR ATELIER</a>
+        <p class="footer-summary">Architectural womenswear, menswear, and sculpted leather objects crafted in small seasonal editions.</p>
+      </div>
+      <div>
+        <h3 class="footer-heading">Shop</h3>
+        <ul class="footer-list">
+          <li><a href="products.html">All Products</a></li>
+          <li><a href="products.html?category=Outerwear">Outerwear</a></li>
+          <li><a href="products.html?category=Tailoring">Tailoring</a></li>
+          <li><a href="products.html?category=Dresses">Dresses</a></li>
+          <li><a href="products.html?category=Accessories">Accessories</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="footer-heading">Client Care</h3>
+        <ul class="footer-list">
+          <li><a href="cart.html">Shopping Bag</a></li>
+          <li><a href="checkout.html">Demo Checkout</a></li>
+          <li><a href="products.html?filter=wishlist">Saved Wishlist</a></li>
+          <li><a href="admin.html">Demo Admin Dashboard</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="footer-heading">Demo Notice</h3>
+        <p class="footer-note">This is a static frontend e-commerce demonstration. Cart, wishlist, orders, and admin catalog changes are saved locally in your browser.</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 NOIR ATELIER. All rights reserved.</p>
+      <p>Static HTML5 · CSS3 · Vanilla JS</p>
+    </div>
+  </footer>
+</body>
+</html>

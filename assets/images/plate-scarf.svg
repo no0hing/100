@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" fill="none">
+  <defs>
+    <radialGradient id="bgScarf" cx="50%" cy="40%" r="68%">
+      <stop offset="0%" stop-color="#FAF9FC"/>
+      <stop offset="68%" stop-color="#ECEAF2"/>
+      <stop offset="100%" stop-color="#DDD9E7"/>
+    </radialGradient>
+    <linearGradient id="silkViolet" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6D28D9"/>
+      <stop offset="45%" stop-color="#3B0764"/>
+      <stop offset="100%" stop-color="#09090B"/>
+    </linearGradient>
+    <linearGradient id="silkMono" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="45%" stop-color="#E4E4E7"/>
+      <stop offset="100%" stop-color="#52525B"/>
+    </linearGradient>
+    <filter id="shadowScarf" x="-15%" y="-10%" width="130%" height="125%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#2E1065" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="600" height="800" fill="url(#bgScarf)"/>
+  <g filter="url(#shadowScarf)">
+    <!-- Folded Silk Twill Square Draping -->
+    <path d="M140 160L440 144L476 484L172 520L140 160Z" fill="#09090B"/>
+    <path d="M168 188L416 172L446 458L196 490L168 188Z" fill="url(#silkViolet)"/>
+    <!-- Architectural Diagonal Silk Fold -->
+    <path d="M140 160L334 328L252 674L168 588L140 160Z" fill="url(#silkMono)"/>
+    <path d="M334 328L476 484L374 662L252 674L334 328Z" fill="#18181B"/>
+    <!-- Border Piping -->
+    <path d="M196 214H392L414 434" stroke="#DDD6FE" stroke-opacity="0.5" stroke-width="2"/>
+  </g>
+</svg>

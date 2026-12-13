@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" fill="none">
+  <defs>
+    <radialGradient id="studioBg" cx="50%" cy="38%" r="68%">
+      <stop offset="0%" stop-color="#F8F8FA"/>
+      <stop offset="65%" stop-color="#EDEDEF"/>
+      <stop offset="100%" stop-color="#DFDFE4"/>
+    </radialGradient>
+    <linearGradient id="fabricDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#27272A"/>
+      <stop offset="45%" stop-color="#141417"/>
+      <stop offset="100%" stop-color="#09090B"/>
+    </linearGradient>
+    <linearGradient id="violetEdge" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#7C3AED" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="softShadow" x="-15%" y="-10%" width="130%" height="125%">
+      <feDropShadow dx="0" dy="20" stdDeviation="18" flood-color="#09090B" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="600" height="800" fill="url(#studioBg)"/>
+  <ellipse cx="300" cy="706" rx="138" ry="18" fill="#09090B" fill-opacity="0.1"/>
+  <g filter="url(#softShadow)">
+    <!-- Waistband -->
+    <path d="M214 134H386L392 174H208L214 134Z" fill="#18181B" stroke="#3F3F46" stroke-width="1"/>
+    <rect x="286" y="142" width="28" height="18" rx="2" fill="#27272A" stroke="#52525B" stroke-width="1"/>
+    <circle cx="300" cy="151" r="4" fill="#A1A1AA"/>
+    <!-- Left & Right Pleated Legs -->
+    <path d="M208 174L296 174L288 338L264 686H184L202 330L208 174Z" fill="url(#fabricDark)"/>
+    <path d="M304 174L392 174L398 330L416 686H336L312 338L304 174Z" fill="url(#fabricDark)"/>
+    <!-- Crotch join -->
+    <path d="M294 174H306L312 328L300 340L288 328L294 174Z" fill="#09090B"/>
+    <!-- Tailored center creases -->
+    <path d="M242 184L224 682" stroke="#52525B" stroke-width="1.4" stroke-opacity="0.7"/>
+    <path d="M358 184L376 682" stroke="#52525B" stroke-width="1.4" stroke-opacity="0.7"/>
+    <!-- Pleat lines -->
+    <path d="M262 174L256 268" stroke="#3F3F46" stroke-width="1.2"/>
+    <path d="M338 174L344 268" stroke="#3F3F46" stroke-width="1.2"/>
+    <!-- Subtle atelier violet rim highlight -->
+    <path d="M208 174L202 330L184 686" stroke="url(#violetEdge)" stroke-width="2.5"/>
+  </g>
+</svg>

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOIR ATELIER — Architectural Luxury Fashion</title>
+  <meta name="description" content="NOIR ATELIER is a modern monochrome fashion house crafting architectural outerwear, silk eveningwear, and tailored essentials.">
+  <meta property="og:title" content="NOIR ATELIER — Architectural Luxury Fashion">
+  <meta property="og:description" content="Explore tailored outerwear, silk eveningwear, cashmere knitwear, and structured leather goods.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/products.js"></script>
+  <script defer src="js/cart.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body data-page="home">
+  <!-- Slim Dismissible Top Announcement Bar -->
+  <div id="top-promo-bar" class="promo-strip" role="region" aria-label="Store announcement">
+    <div class="container promo-strip-inner">
+      <p id="top-promo-text" class="promo-strip-text">Complimentary express shipping on orders over $500 · Use code ATELIER15 for 15% off</p>
+      <button id="dismiss-promo-btn" class="promo-strip-close" type="button" aria-label="Dismiss announcement">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- 3-Zone Top Bar Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-wordmark">NOIR ATELIER</a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html" class="nav-link is-active">Home</a>
+        <a href="products.html" class="nav-link">Shop</a>
+        <a href="products.html?collection=new" class="nav-link">New Arrivals</a>
+        <a href="products.html?filter=wishlist" class="nav-link">Wishlist</a>
+        <a href="admin.html" class="nav-link">Admin</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="open-search-btn" class="icon-action-btn" type="button" aria-label="Search catalog">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        </button>
+        <button id="open-bag-btn" class="bag-trigger-btn" type="button" aria-label="Open shopping bag">
+          <span>Bag</span>
+          <span class="bag-count tabular-nums" data-cart-count>0</span>
+        </button>
+        <button id="mobile-menu-toggle" class="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Campaign Section -->
+    <section class="hero-section">
+      <div class="hero-media">
+        <img src="assets/images/hero-campaign.jpg" alt="NOIR ATELIER Autumn Winter architectural wool overcoat campaign" referrerpolicy="no-referrer">
+        <div class="hero-scrim" aria-hidden="true"></div>
+      </div>
+      <div class="container hero-content">
+        <p class="hero-kicker">Autumn / Winter Archive · Paris Studio</p>
+        <h1 class="hero-title">Architecture in Monochrome.</h1>
+        <p class="hero-subtitle">Sculpted virgin wool outerwear, liquid mulberry silk, and precision-cut tailoring accented in deep amethyst.</p>
+        <div class="hero-actions">
+          <a href="products.html" class="btn btn-primary">Explore Collection</a>
+          <a href="products.html?category=Outerwear" class="btn btn-ghost-light">Shop Outerwear</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Collections -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Curated Departments</p>
+            <h2 class="section-title">Featured Collections</h2>
+          </div>
+          <a href="products.html" class="text-link">View All Pieces</a>
+        </div>
+
+        <div class="collection-grid">
+          <a href="products.html?category=Outerwear" class="collection-card">
+            <div class="collection-media">
+              <img src="assets/images/prod-overcoat.jpg" alt="Tailored Outerwear Collection" referrerpolicy="no-referrer">
+            </div>
+            <div class="collection-meta">
+              <h3 class="collection-name">Outerwear</h3>
+              <p class="collection-desc">Double-faced cashmere &amp; structured wool</p>
+            </div>
+          </a>
+
+          <a href="products.html?category=Dresses" class="collection-card">
+            <div class="collection-media">
+              <img src="assets/images/prod-silk-gown.jpg" alt="Evening and Silk Dresses Collection" referrerpolicy="no-referrer">
+            </div>
+            <div class="collection-meta">
+              <h3 class="collection-name">Dresses &amp; Silk</h3>
+              <p class="collection-desc">Bias-cut satin &amp; draped silhouettes</p>
+            </div>
+          </a>
+
+          <a href="products.html?category=Knitwear" class="collection-card">
+            <div class="collection-media">
+              <img src="assets/images/prod-cashmere-knit.jpg" alt="Merino and Cashmere Knitwear Collection" referrerpolicy="no-referrer">
+            </div>
+            <div class="collection-meta">
+              <h3 class="collection-name">Knitwear</h3>
+              <p class="collection-desc">Heavyweight merino &amp; ribbed cashmere</p>
+            </div>
+          </a>
+
+          <a href="products.html?category=Accessories" class="collection-card">
+            <div class="collection-media">
+              <img src="assets/images/prod-leather-bag.jpg" alt="Structured Leather Goods Collection" referrerpolicy="no-referrer">
+            </div>
+            <div class="collection-meta">
+              <h3 class="collection-name">Leather &amp; Objects</h3>
+              <p class="collection-desc">Full-grain calfskin &amp; mulberry twill</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trending Products -->
+    <section class="section section-surface">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Most Requested</p>
+            <h2 class="section-title">Trending Pieces</h2>
+          </div>
+          <a href="products.html?collection=trending" class="text-link">Shop Trending</a>
+        </div>
+        <div id="trending-grid" class="product-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Dynamic Promotional Banner (Editable in admin.html) -->
+    <section class="section promo-editorial-section">
+      <div class="container">
+        <div id="editorial-promo-banner" class="promo-editorial-card">
+          <div class="promo-editorial-copy">
+            <p id="promo-banner-kicker" class="promo-kicker">Private Atelier Event</p>
+            <h2 id="promo-banner-title" class="promo-title">Seasonal Archive Privilege — 15% Off</h2>
+            <p id="promo-banner-desc" class="promo-desc">Apply code <strong id="promo-banner-code" class="mono-inline">ATELIER15</strong> at bag or checkout on tailored outerwear, silk dresses, and Italian leather goods.</p>
+          </div>
+          <div class="promo-editorial-action">
+            <a id="promo-banner-cta" href="products.html" class="btn btn-accent">Shop the Edit</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- New Arrivals -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Just Landed</p>
+            <h2 class="section-title">New Arrivals</h2>
+          </div>
+          <a href="products.html?collection=new" class="text-link">Browse New Arrivals</a>
+        </div>
+        <div id="arrivals-grid" class="product-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Client Reviews -->
+    <section class="section section-dark">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker section-kicker-light">Client Perspectives</p>
+            <h2 class="section-title section-title-light">Verified Impressions</h2>
+          </div>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div class="review-rating" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote class="review-quote">“The shoulder line on the Noir Architectural Overcoat holds its form even over heavy knitwear. After four weeks of winter travel in Zurich, the double-faced wool shows zero pilling.”</blockquote>
+            <footer class="review-author">
+              <strong>Camille Laurent</strong>
+              <span>Creative Director · Zurich · Noir Architectural Wool Overcoat</span>
+            </footer>
+          </article>
+
+          <article class="review-card">
+            <div class="review-rating" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote class="review-quote">“The deep plum silk gown moves like liquid shadow under gallery lighting. Sizing ran true to the atelier chart, and delivery arrived pressed in a linen garment sleeve.”</blockquote>
+            <footer class="review-author">
+              <strong>Elena Rostova</strong>
+              <span>Art Advisor · London · Amethyst Draped Silk Evening Gown</span>
+            </footer>
+          </article>
+
+          <article class="review-card">
+            <div class="review-rating" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote class="review-quote">“Minimalist hardware with real weight. The Monolith Crossbody holds a compact camera and notebook effortlessly without losing its crisp geometric profile.”</blockquote>
+            <footer class="review-author">
+              <strong>Marcus Vance</strong>
+              <span>Architect · New York · Monolith Calfskin Crossbody Bag</span>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter Subscription -->
+    <section class="section newsletter-section">
+      <div class="container newsletter-inner">
+        <div class="newsletter-copy">
+          <p class="section-kicker">Atelier Dispatch</p>
+          <h2 class="section-title">Private Previews &amp; Capsule Releases</h2>
+          <p class="newsletter-desc">Receive early access to numbered runs, seasonal lookbooks, and archive pricing events.</p>
+        </div>
+        <form id="newsletter-form" class="newsletter-form" novalidate>
+          <div class="newsletter-input-row">
+            <label for="newsletter-email" class="sr-only">Email address</label>
+            <input id="newsletter-email" type="email" class="input-field" placeholder="Enter your email address" required>
+            <button type="submit" class="btn btn-primary">Subscribe</button>
+          </div>
+          <p id="newsletter-feedback" class="form-feedback" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand-col">
+        <a href="index.html" class="brand-wordmark brand-wordmark-light">NOIR ATELIER</a>
+        <p class="footer-summary">Architectural womenswear, menswear, and sculpted leather objects crafted in small seasonal editions.</p>
+      </div>
+      <div>
+        <h3 class="footer-heading">Shop</h3>
+        <ul class="footer-list">
+          <li><a href="products.html">All Products</a></li>
+          <li><a href="products.html?category=Outerwear">Outerwear</a></li>
+          <li><a href="products.html?category=Tailoring">Tailoring</a></li>
+          <li><a href="products.html?category=Dresses">Dresses</a></li>
+          <li><a href="products.html?category=Accessories">Accessories</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="footer-heading">Client Care</h3>
+        <ul class="footer-list">
+          <li><a href="cart.html">Shopping Bag</a></li>
+          <li><a href="checkout.html">Demo Checkout</a></li>
+          <li><a href="products.html?filter=wishlist">Saved Wishlist</a></li>
+          <li><a href="admin.html">Demo Admin Dashboard</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="footer-heading">Demo Notice</h3>
+        <p class="footer-note">This is a static frontend e-commerce demonstration. Cart, wishlist, orders, and admin catalog changes are saved locally in your browser.</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 NOIR ATELIER. All rights reserved.</p>
+      <p>Static HTML5 · CSS3 · Vanilla JS</p>
+    </div>
+  </footer>
+</body>
+</html>

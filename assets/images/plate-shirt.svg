@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" fill="none">
+  <defs>
+    <radialGradient id="bgShirt" cx="50%" cy="35%" r="72%">
+      <stop offset="0%" stop-color="#18181B"/>
+      <stop offset="70%" stop-color="#111114"/>
+      <stop offset="100%" stop-color="#09090B"/>
+    </radialGradient>
+    <linearGradient id="poplinWhite" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="65%" stop-color="#F4F4F5"/>
+      <stop offset="100%" stop-color="#D4D4D8"/>
+    </linearGradient>
+    <filter id="shadowShirt" x="-15%" y="-10%" width="130%" height="125%">
+      <feDropShadow dx="0" dy="22" stdDeviation="20" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+  <rect width="600" height="800" fill="url(#bgShirt)"/>
+  <g filter="url(#shadowShirt)">
+    <!-- Sleeves -->
+    <path d="M192 172L120 202L96 508L142 518L182 310L192 172Z" fill="url(#poplinWhite)"/>
+    <path d="M408 172L480 202L504 508L458 518L418 310L408 172Z" fill="url(#poplinWhite)"/>
+    <!-- Elongated Cuffs -->
+    <path d="M96 508L142 518L138 564L92 552L96 508Z" fill="#E4E4E7" stroke="#A1A1AA" stroke-width="1"/>
+    <path d="M504 508L458 518L462 564L508 552L504 508Z" fill="#E4E4E7" stroke="#A1A1AA" stroke-width="1"/>
+    <!-- Body -->
+    <path d="M242 134L192 172L196 364L188 640C240 658 360 658 412 640L404 364L408 172L358 134H242Z" fill="url(#poplinWhite)"/>
+    <!-- Concealed Placket -->
+    <rect x="290" y="176" width="20" height="466" fill="#F4F4F5" stroke="#D4D4D8" stroke-width="1"/>
+    <!-- Crisp Architectural Collar -->
+    <path d="M242 134L276 122L300 176L238 192L242 134Z" fill="#FFFFFF" stroke="#D4D4D8" stroke-width="1"/>
+    <path d="M358 134L324 122L300 176L362 192L358 134Z" fill="#FFFFFF" stroke="#D4D4D8" stroke-width="1"/>
+    <!-- Signature Violet Stitch Detail at Collar Button -->
+    <circle cx="300" cy="172" r="4.5" fill="#6D28D9"/>
+    <path d="M298 170L302 174M302 170L298 174" stroke="#FAFAFA" stroke-width="1"/>
+  </g>
+</svg>

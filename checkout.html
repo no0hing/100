@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demo Checkout — NOIR ATELIER</title>
+  <meta name="description" content="Complete your simulated order in the NOIR ATELIER frontend demo checkout.">
+  <meta property="og:title" content="Demo Checkout — NOIR ATELIER">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/products.js"></script>
+  <script defer src="js/cart.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body data-page="checkout">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-wordmark">NOIR ATELIER</a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="products.html" class="nav-link">Shop</a>
+        <a href="cart.html" class="nav-link">Bag</a>
+        <a href="products.html?filter=wishlist" class="nav-link">Wishlist</a>
+        <a href="admin.html" class="nav-link">Admin</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="cart.html" class="bag-trigger-btn">
+          <span>Bag</span>
+          <span class="bag-count tabular-nums" data-cart-count>0</span>
+        </a>
+        <button id="mobile-menu-toggle" class="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header-band">
+      <div class="container">
+        <div class="demo-notice-bar" role="note">
+          <strong>Demo Checkout Only:</strong> No real payment is processed and no financial data is transmitted. Orders are stored locally in your browser so you can inspect them in the <a href="admin.html">Demo Admin Dashboard</a>.
+        </div>
+        <h1 class="page-title">Checkout</h1>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- Active Checkout Layout -->
+        <div id="checkout-active-layout" class="checkout-layout">
+          <form id="checkout-form" class="checkout-form-panel" novalidate>
+            <div class="form-section">
+              <h2 class="form-section-title">01. Contact &amp; Delivery Address</h2>
+              <div class="form-grid-2">
+                <div class="form-field">
+                  <label for="chk-name" class="field-label">Full Name</label>
+                  <input id="chk-name" name="name" type="text" class="input-field" placeholder="Clara Moreau" required>
+                </div>
+                <div class="form-field">
+                  <label for="chk-email" class="field-label">Email Address</label>
+                  <input id="chk-email" name="email" type="email" class="input-field" placeholder="clara@example.com" required>
+                </div>
+                <div class="form-field">
+                  <label for="chk-phone" class="field-label">Phone Number</label>
+                  <input id="chk-phone" name="phone" type="tel" class="input-field" placeholder="+1 555 234 5678" required>
+                </div>
+                <div class="form-field">
+                  <label for="chk-country" class="field-label">Country / Region</label>
+                  <select id="chk-country" name="country" class="select-field">
+                    <option value="United States">United States</option>
+                    <option value="France">France</option>
+                    <option value="United Kingdom">United Kingdom</option>
+                    <option value="Germany">Germany</option>
+                    <option value="Japan">Japan</option>
+                    <option value="Canada">Canada</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="chk-address" class="field-label">Street Address</label>
+                <input id="chk-address" name="address" type="text" class="input-field" placeholder="420 Mercer Street, Apt 4B" required>
+              </div>
+              <div class="form-grid-2">
+                <div class="form-field">
+                  <label for="chk-city" class="field-label">City</label>
+                  <input id="chk-city" name="city" type="text" class="input-field" placeholder="New York" required>
+                </div>
+                <div class="form-field">
+                  <label for="chk-postal" class="field-label">Postal Code</label>
+                  <input id="chk-postal" name="postal" type="text" class="input-field" placeholder="10013" required>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h2 class="form-section-title">02. Shipping &amp; Demo Payment</h2>
+              <div class="radio-card-grid">
+                <label class="radio-card">
+                  <input type="radio" name="paymentMethod" value="Demo Card Settlement" checked>
+                  <div>
+                    <strong>Simulated Card Settlement</strong>
+                    <span>Instant demo confirmation (no real card input required)</span>
+                  </div>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="paymentMethod" value="Cash on Delivery (Demo)">
+                  <div>
+                    <strong>Cash on Delivery (Demo)</strong>
+                    <span>Pay courier upon arrival</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <p id="checkout-error" class="form-feedback is-error" aria-live="polite"></p>
+            <button type="submit" class="btn btn-primary btn-full">Place Demo Order</button>
+          </form>
+
+          <aside class="cart-summary-card" aria-label="Checkout order summary">
+            <h2 class="summary-heading">Order Summary</h2>
+            <div id="checkout-items-list" class="checkout-items-list"></div>
+
+            <dl class="summary-breakdown">
+              <div class="summary-row">
+                <dt>Subtotal</dt>
+                <dd id="chk-subtotal" class="tabular-nums">$0.00</dd>
+              </div>
+              <div id="chk-discount-row" class="summary-row summary-discount" hidden>
+                <dt>Promo (<span id="chk-discount-label"></span>)</dt>
+                <dd id="chk-discount-amount" class="tabular-nums">-$0.00</dd>
+              </div>
+              <div class="summary-row">
+                <dt>Shipping</dt>
+                <dd id="chk-shipping" class="tabular-nums">$0.00</dd>
+              </div>
+              <div class="summary-row summary-total">
+                <dt>Total</dt>
+                <dd id="chk-total" class="tabular-nums">$0.00</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+
+        <!-- Empty Bag Guard -->
+        <div id="checkout-empty" class="empty-state" hidden>
+          <h2>No items in your bag to check out</h2>
+          <p>Add a piece from our collection before completing a demo order.</p>
+          <a href="products.html" class="btn btn-primary">Shop Collection</a>
+        </div>
+
+        <!-- Order Confirmation Receipt -->
+        <div id="checkout-confirmation" class="confirmation-card" hidden>
+          <p class="promo-kicker">Demo Order Confirmed</p>
+          <h2 id="conf-order-title" class="confirmation-title">Order #NA-0000 Confirmed — Preparing Shipment</h2>
+          <p class="confirmation-subtitle">Thank you, <span id="conf-customer-name"></span>. This simulated order receipt has been saved to your browser's local storage.</p>
+
+          <div class="confirmation-meta-grid">
+            <div>
+              <span class="meta-label">Order Reference</span>
+              <strong id="conf-order-id" class="tabular-nums">—</strong>
+            </div>
+            <div>
+              <span class="meta-label">Date</span>
+              <strong id="conf-order-date">—</strong>
+            </div>
+            <div>
+              <span class="meta-label">Payment Method</span>
+              <strong id="conf-payment-method">—</strong>
+            </div>
+            <div>
+              <span class="meta-label">Total Settled (Demo)</span>
+              <strong id="conf-total" class="tabular-nums">$0.00</strong>
+            </div>
+          </div>
+
+          <div id="conf-items-list" class="confirmation-items"></div>
+
+          <div class="confirmation-actions">
+            <a href="products.html" class="btn btn-primary">Continue Shopping</a>
+            <a href="admin.html#orders" class="btn btn-outline">View in Demo Admin</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <p>&copy; 2026 NOIR ATELIER. All rights reserved.</p>
+      <p>Demo Checkout — No Real Transactions</p>
+    </div>
+  </footer>
+</body>
+</html>

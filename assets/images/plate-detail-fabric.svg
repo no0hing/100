@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" fill="none">
+  <defs>
+    <linearGradient id="swatchBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141418"/>
+      <stop offset="100%" stop-color="#09090B"/>
+    </linearGradient>
+    <pattern id="twillWeave" width="12" height="12" patternUnits="userSpaceOnUse">
+      <path d="M0 12L12 0M-3 3L3 -3M9 15L15 9" stroke="#27272A" stroke-width="1.5"/>
+    </pattern>
+  </defs>
+  <rect width="600" height="800" fill="url(#swatchBg)"/>
+  <rect x="44" y="44" width="512" height="712" stroke="#27272A" stroke-width="1"/>
+  <!-- Fabric Swatch Layers -->
+  <rect x="96" y="130" width="408" height="270" fill="#18181B" stroke="#3F3F46" stroke-width="1"/>
+  <rect x="96" y="130" width="408" height="270" fill="url(#twillWeave)"/>
+  <rect x="128" y="210" width="344" height="220" fill="#2E1065" fill-opacity="0.65" stroke="#7C3AED" stroke-opacity="0.5"/>
+  <rect x="128" y="210" width="344" height="220" fill="url(#twillWeave)" opacity="0.45"/>
+  <!-- Atelier Spec Grid -->
+  <line x1="96" y1="510" x2="504" y2="510" stroke="#27272A" stroke-width="1"/>
+  <line x1="96" y1="570" x2="504" y2="570" stroke="#27272A" stroke-width="1"/>
+  <line x1="96" y1="630" x2="504" y2="630" stroke="#27272A" stroke-width="1"/>
+  <text x="96" y="492" fill="#A1A1AA" font-family="monospace" font-size="13" letter-spacing="2">ATELIER TEXTILE SPECIFICATION</text>
+  <text x="96" y="546" fill="#FAFAFA" font-family="sans-serif" font-size="16">COMPOSITION: 100% ITALIAN MILLED NATURAL FIBER</text>
+  <text x="96" y="606" fill="#D4D4D8" font-family="sans-serif" font-size="15">FINISH: HAND-PRESSED SEAMS · HORN &amp; BRUSHED HARDWARE</text>
+  <text x="96" y="666" fill="#A78BFA" font-family="monospace" font-size="14">ARCHIVE PLATE · NOIR ATELIER PARIS</text>
+</svg>

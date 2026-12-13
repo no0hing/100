@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" fill="none">
+  <defs>
+    <radialGradient id="bgCardigan" cx="50%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#F7F7F8"/>
+      <stop offset="70%" stop-color="#EAEAEF"/>
+      <stop offset="100%" stop-color="#DCDCE2"/>
+    </radialGradient>
+    <linearGradient id="merinoAsh" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3F3F46"/>
+      <stop offset="50%" stop-color="#27272A"/>
+      <stop offset="100%" stop-color="#18181B"/>
+    </linearGradient>
+    <filter id="shadowCardigan" x="-15%" y="-10%" width="130%" height="125%">
+      <feDropShadow dx="0" dy="20" stdDeviation="18" flood-color="#09090B" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="600" height="800" fill="url(#bgCardigan)"/>
+  <ellipse cx="300" cy="686" rx="150" ry="16" fill="#09090B" fill-opacity="0.1"/>
+  <g filter="url(#shadowCardigan)">
+    <!-- Funnel Neck -->
+    <path d="M244 122H356L364 178H236L244 122Z" fill="#18181B"/>
+    <!-- Raglan Sleeves -->
+    <path d="M236 178L132 232L104 532L152 540L192 318L204 196L236 178Z" fill="url(#merinoAsh)"/>
+    <path d="M364 178L468 232L496 532L448 540L408 318L396 196L364 178Z" fill="url(#merinoAsh)"/>
+    <!-- Torso -->
+    <path d="M204 178H396L408 614H192L204 178Z" fill="url(#merinoAsh)"/>
+    <!-- Ribbed Hem & Cuffs -->
+    <rect x="192" y="576" width="216" height="38" fill="#18181B"/>
+    <path d="M104 504L152 512L148 544L100 536L104 504Z" fill="#18181B"/>
+    <path d="M496 504L448 512L452 544L500 536L496 504Z" fill="#18181B"/>
+    <!-- Center Button Placket -->
+    <rect x="292" y="178" width="16" height="436" fill="#18181B"/>
+    <circle cx="300" cy="212" r="5" fill="#7C3AED"/>
+    <circle cx="300" cy="274" r="5" fill="#52525B"/>
+    <circle cx="300" cy="336" r="5" fill="#52525B"/>
+    <circle cx="300" cy="398" r="5" fill="#52525B"/>
+    <circle cx="300" cy="460" r="5" fill="#52525B"/>
+    <circle cx="300" cy="522" r="5" fill="#52525B"/>
+    <!-- Subtle Knit Ribbing Lines -->
+    <path d="M232 196V576M262 196V576M338 196V576M368 196V576" stroke="#52525B" stroke-opacity="0.3" stroke-width="1.2"/>
+  </g>
+</svg>

@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demo Admin Dashboard — NOIR ATELIER</title>
+  <meta name="description" content="Frontend-only demo administration console for managing NOIR ATELIER products, categories, banners, and local demo orders.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/products.js"></script>
+  <script defer src="js/cart.js"></script>
+  <script defer src="js/main.js"></script>
+  <script defer src="js/admin.js"></script>
+</head>
+<body data-page="admin" class="admin-body">
+  <!-- Clear Frontend-Only Demo Notice -->
+  <div class="admin-demo-banner" role="note">
+    <div class="container admin-demo-banner-inner">
+      <p><strong>Frontend-Only Demo Mode:</strong> Changes to products, prices, banners, and orders are stored locally in your browser's LocalStorage and are not synchronized with other visitors or a backend server.</p>
+      <a href="index.html" class="admin-store-link">Return to Storefront &rarr;</a>
+    </div>
+  </div>
+
+  <!-- Demo Login View -->
+  <main id="admin-login-view" class="admin-login-wrap">
+    <section class="admin-login-card" aria-labelledby="admin-login-heading">
+      <p class="section-kicker">NOIR ATELIER Console</p>
+      <h1 id="admin-login-heading" class="admin-login-title">Demo Admin Access</h1>
+      <p class="admin-login-note">This login screen is for demonstration purposes only (no server authentication). Demo credentials are prefilled below so you can enter immediately.</p>
+
+      <form id="admin-login-form" class="admin-login-form" novalidate>
+        <div class="form-field">
+          <label for="admin-email" class="field-label">Demo Operator Email</label>
+          <input id="admin-email" type="email" class="input-field" value="admin@noiratelier.demo" required>
+        </div>
+        <div class="form-field">
+          <label for="admin-pass" class="field-label">Demo Passcode</label>
+          <input id="admin-pass" type="password" class="input-field" value="atelier-demo" required>
+        </div>
+        <p id="admin-login-error" class="form-feedback is-error" aria-live="polite"></p>
+        <button type="submit" class="btn btn-primary btn-full">Enter Demo Dashboard</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Admin Dashboard Shell -->
+  <div id="admin-dashboard-view" class="admin-shell" hidden>
+    <aside class="admin-sidebar" aria-label="Admin navigation">
+      <div class="admin-sidebar-head">
+        <a href="index.html" class="brand-wordmark brand-wordmark-light">NOIR ATELIER</a>
+        <p class="admin-sidebar-sub">Demo Merchandising Console</p>
+      </div>
+
+      <nav class="admin-nav">
+        <button type="button" class="admin-nav-btn is-active" data-admin-tab="overview">Overview</button>
+        <button type="button" class="admin-nav-btn" data-admin-tab="products">Products</button>
+        <button type="button" class="admin-nav-btn" data-admin-tab="categories">Categories</button>
+        <button type="button" class="admin-nav-btn" data-admin-tab="banners">Promo Banners</button>
+        <button type="button" class="admin-nav-btn" data-admin-tab="orders">Demo Orders</button>
+        <button type="button" class="admin-nav-btn" data-admin-tab="settings">Data &amp; Reset</button>
+      </nav>
+
+      <div class="admin-sidebar-foot">
+        <a href="index.html" class="btn btn-outline-light btn-full">View Live Store</a>
+        <button id="admin-logout-btn" type="button" class="admin-logout-link">Exit Demo Session</button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="admin-topbar-left">
+          <button id="admin-sidebar-toggle" type="button" class="admin-mobile-toggle" aria-label="Toggle admin sidebar">Menu</button>
+          <span id="admin-breadcrumb" class="admin-breadcrumb">Dashboard / Overview</span>
+        </div>
+        <div class="admin-topbar-right">
+          <button id="admin-quick-add-btn" type="button" class="btn btn-accent">+ Add Product</button>
+        </div>
+      </header>
+
+      <div class="admin-content">
+        <!-- TAB 1: OVERVIEW -->
+        <section id="tab-overview" class="admin-tab-panel">
+          <div class="admin-kpi-grid">
+            <article class="kpi-card">
+              <span class="kpi-label">Total Products</span>
+              <strong id="kpi-products" class="kpi-value tabular-nums">0</strong>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Demo Orders</span>
+              <strong id="kpi-orders" class="kpi-value tabular-nums">0</strong>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Demo Revenue</span>
+              <strong id="kpi-revenue" class="kpi-value tabular-nums">$0</strong>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Active Categories</span>
+              <strong id="kpi-categories" class="kpi-value tabular-nums">0</strong>
+            </article>
+          </div>
+
+          <div class="admin-panel">
+            <div class="admin-panel-head">
+              <h2>Recent Demo Orders</h2>
+              <button type="button" class="text-link" data-jump-tab="orders">Manage All Orders</button>
+            </div>
+            <div class="table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Client</th>
+                    <th>Items</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                  </tr>
+                </thead>
+                <tbody id="overview-orders-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: PRODUCTS -->
+        <section id="tab-products" class="admin-tab-panel" hidden>
+          <div class="admin-panel">
+            <div class="admin-panel-head admin-panel-head-wrap">
+              <div>
+                <h2>Catalog Management</h2>
+                <p class="admin-panel-sub">Edit pricing inline, upload product photography, or add new seasonal pieces.</p>
+              </div>
+              <div class="admin-toolbar-actions">
+                <label for="admin-prod-search" class="sr-only">Search catalog</label>
+                <input id="admin-prod-search" type="search" class="input-field" placeholder="Filter by title or SKU...">
+                <button id="admin-new-prod-btn" type="button" class="btn btn-primary">+ New Product</button>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Piece</th>
+                    <th>Category</th>
+                    <th>Regular ($)</th>
+                    <th>Sale ($)</th>
+                    <th>Collection Flags</th>
+                    <th class="text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-products-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: CATEGORIES -->
+        <section id="tab-categories" class="admin-tab-panel" hidden>
+          <div class="admin-two-col">
+            <div class="admin-panel">
+              <div class="admin-panel-head">
+                <h2>Add Category</h2>
+              </div>
+              <form id="admin-category-form" class="admin-form-stack" novalidate>
+                <div class="form-field">
+                  <label for="new-cat-name" class="field-label">Category Name</label>
+                  <input id="new-cat-name" type="text" class="input-field" placeholder="e.g. Eveningwear" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Add Category</button>
+              </form>
+            </div>
+
+            <div class="admin-panel">
+              <div class="admin-panel-head">
+                <h2>Active Storefront Categories</h2>
+              </div>
+              <div class="table-wrap">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Category</th>
+                      <th>Assigned Pieces</th>
+                      <th class="text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-categories-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: PROMO BANNERS -->
+        <section id="tab-banners" class="admin-tab-panel" hidden>
+          <div class="admin-panel">
+            <div class="admin-panel-head">
+              <div>
+                <h2>Promotional Banners &amp; Discount Code</h2>
+                <p class="admin-panel-sub">Updates the top announcement strip, homepage editorial banner, and active checkout promo code.</p>
+              </div>
+            </div>
+
+            <form id="admin-banner-form" class="admin-form-stack" novalidate>
+              <div class="form-grid-2">
+                <div class="form-field">
+                  <label for="banner-strip-text" class="field-label">Top Announcement Strip Text</label>
+                  <input id="banner-strip-text" type="text" class="input-field" required>
+                </div>
+                <div class="form-field">
+                  <label class="checkbox-field">
+                    <input id="banner-strip-active" type="checkbox">
+                    <span>Show Top Announcement Strip on Storefront</span>
+                  </label>
+                </div>
+              </div>
+
+              <hr class="admin-divider">
+
+              <div class="form-grid-2">
+                <div class="form-field">
+                  <label for="banner-kicker" class="field-label">Editorial Banner Kicker</label>
+                  <input id="banner-kicker" type="text" class="input-field" required>
+                </div>
+                <div class="form-field">
+                  <label for="banner-title" class="field-label">Editorial Banner Headline</label>
+                  <input id="banner-title" type="text" class="input-field" required>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="banner-desc" class="field-label">Editorial Banner Description</label>
+                <textarea id="banner-desc" rows="2" class="input-field"></textarea>
+              </div>
+
+              <div class="form-grid-3">
+                <div class="form-field">
+                  <label for="banner-code" class="field-label">Active Promo Code</label>
+                  <input id="banner-code" type="text" class="input-field" required>
+                </div>
+                <div class="form-field">
+                  <label for="banner-discount" class="field-label">Promo Discount (%)</label>
+                  <input id="banner-discount" type="number" min="0" max="80" class="input-field" required>
+                </div>
+                <div class="form-field">
+                  <label for="banner-cta" class="field-label">CTA Button Label</label>
+                  <input id="banner-cta" type="text" class="input-field" required>
+                </div>
+              </div>
+
+              <div class="admin-form-actions">
+                <button type="submit" class="btn btn-primary">Save Banner Settings</button>
+                <span id="banner-save-msg" class="form-feedback" aria-live="polite"></span>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- TAB 5: DEMO ORDERS -->
+        <section id="tab-orders" class="admin-tab-panel" hidden>
+          <div class="admin-panel">
+            <div class="admin-panel-head">
+              <div>
+                <h2>Demo Order Ledger</h2>
+                <p class="admin-panel-sub">Includes pre-seeded sample orders and any orders placed via Demo Checkout in this browser.</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Client &amp; Email</th>
+                    <th>Destination</th>
+                    <th>Payment</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-orders-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 6: SETTINGS & RESET -->
+        <section id="tab-settings" class="admin-tab-panel" hidden>
+          <div class="admin-two-col">
+            <div class="admin-panel">
+              <div class="admin-panel-head">
+                <h2>Export Local Catalog Backup</h2>
+              </div>
+              <p class="admin-panel-sub">Download a JSON snapshot of your current products, categories, banner settings, and demo orders stored in LocalStorage.</p>
+              <button id="admin-export-btn" type="button" class="btn btn-outline">Download JSON Snapshot</button>
+            </div>
+
+            <div class="admin-panel">
+              <div class="admin-panel-head">
+                <h2>Restore Factory Demo Data</h2>
+              </div>
+              <p class="admin-panel-sub">Reset all catalog items, custom uploaded images, categories, promo banners, and demo orders back to their original state.</p>
+              <button id="admin-reset-btn" type="button" class="btn btn-danger">Reset Store to Defaults</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Add / Edit Modal -->
+  <div id="admin-product-modal" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="prod-modal-title">
+    <div class="modal-card modal-card-lg">
+      <div class="modal-head">
+        <h2 id="prod-modal-title">Add New Product</h2>
+        <button id="close-prod-modal" type="button" class="icon-action-btn" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="admin-product-form" class="admin-form-stack" novalidate>
+        <input id="prod-edit-id" type="hidden">
+        <div class="form-grid-2">
+          <div class="form-field">
+            <label for="prod-name" class="field-label">Product Name</label>
+            <input id="prod-name" type="text" class="input-field" required>
+          </div>
+          <div class="form-field">
+            <label for="prod-category" class="field-label">Category</label>
+            <select id="prod-category" class="select-field" required></select>
+          </div>
+        </div>
+
+        <div class="form-grid-3">
+          <div class="form-field">
+            <label for="prod-price" class="field-label">Regular Price ($)</label>
+            <input id="prod-price" type="number" min="1" step="1" class="input-field" required>
+          </div>
+          <div class="form-field">
+            <label for="prod-discount-price" class="field-label">Discount Price ($)</label>
+            <input id="prod-discount-price" type="number" min="0" step="1" class="input-field" placeholder="Leave blank if none">
+          </div>
+          <div class="form-field">
+            <label for="prod-sku" class="field-label">SKU</label>
+            <input id="prod-sku" type="text" class="input-field" placeholder="NA-014">
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-field">
+            <label for="prod-sizes" class="field-label">Sizes (comma-separated)</label>
+            <input id="prod-sizes" type="text" class="input-field" value="XS, S, M, L, XL" required>
+          </div>
+          <div class="form-field">
+            <label for="prod-colors" class="field-label">Colors (comma-separated)</label>
+            <input id="prod-colors" type="text" class="input-field" value="Obsidian Black, Deep Violet" required>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="prod-desc" class="field-label">Description</label>
+          <textarea id="prod-desc" rows="3" class="input-field" required></textarea>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-field">
+            <label for="prod-image-upload" class="field-label">Upload Primary Image (stored locally)</label>
+            <input id="prod-image-upload" type="file" accept="image/*" class="input-field">
+            <input id="prod-image-url" type="text" class="input-field" placeholder="Or enter asset path e.g. assets/images/prod-overcoat.jpg">
+          </div>
+          <div class="form-field">
+            <span class="field-label">Live Image Preview</span>
+            <div class="admin-img-preview-box">
+              <img id="prod-image-preview" src="assets/images/prod-overcoat.jpg" alt="Product preview">
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-checkbox-row">
+          <label class="checkbox-field">
+            <input id="prod-trending" type="checkbox">
+            <span>Trending</span>
+          </label>
+          <label class="checkbox-field">
+            <input id="prod-new" type="checkbox" checked>
+            <span>New Arrival</span>
+          </label>
+          <label class="checkbox-field">
+            <input id="prod-featured" type="checkbox">
+            <span>Featured</span>
+          </label>
+        </div>
+
+        <p id="prod-form-error" class="form-feedback is-error" aria-live="polite"></p>
+        <div class="modal-foot">
+          <button id="cancel-prod-modal" type="button" class="btn btn-outline">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
